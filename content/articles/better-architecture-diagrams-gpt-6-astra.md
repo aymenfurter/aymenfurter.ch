@@ -7,7 +7,7 @@ description: "How I use GPT-6 Astra, draw.io, and two skills to create detailed,
 tags: ["AI", "Architecture", "GitHub Copilot", "Developer Tools"]
 categories: ["AI", "Development"]
 weight: 100
-link: ""
+link: https://www.linkedin.com/pulse/gpt-6-astra-made-me-fall-love-drawio-again-aymen-furter-qknje/
 ---
 
 ![Better diagrams: research with GPT-6 Astra agents, create an editable draft with drawio-pitch, and review the rendered PNG with drawio-iterate](/images/better-architecture-diagrams-header.png)

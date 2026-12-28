@@ -88,6 +88,28 @@ html[data-theme="dark"] body::after {
 a { color: var(--terracotta); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    scroll-margin-top: 88px;
+}
+#main-content:focus-visible { outline-offset: -3px; }
+
+.skip-link {
+    position: fixed;
+    top: 0;
+    left: 16px;
+    z-index: 1001;
+    transform: translateY(-100%);
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--cream-2);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+}
+.skip-link:focus { transform: translateY(16px); }
+
 .container {
     max-width: 1080px;
     margin: 0 auto;
@@ -567,6 +589,8 @@ main { padding-top: 88px; }
 .sheet-polaroid.active {
     transform: rotate(0deg) scale(1.06);
     box-shadow: 0 10px 24px rgba(51, 41, 31, 0.18);
+}
+.sheet-polaroid.active:not(:focus-visible) {
     outline: 2px solid var(--terracotta);
     outline-offset: 2px;
 }

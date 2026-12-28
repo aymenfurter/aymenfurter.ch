@@ -13,9 +13,10 @@
     --beige-2: #E7DAC3;        /* borders, dividers */
     --ink: #33291F;            /* warm dark brown-charcoal */
     --ink-soft: #6E6152;       /* secondary text */
-    --ink-faint: #9C8F7D;      /* metadata */
-    --terracotta: #B75434;     /* single UI accent */
-    --terracotta-soft: #D08A6B;
+    --ink-faint: #706352;      /* metadata */
+    --terracotta-fill: #A4482B; /* stays dark under cream button text */
+    --terracotta: var(--terracotta-fill);
+    --terracotta-soft: #F4B993;
     --taupe: #55473A;          /* pill/badge bg */
     --indigo: #47517E;         /* watercolor imagery accent */
     --ochre: #C1892E;          /* watercolor imagery accent */
@@ -39,9 +40,8 @@ html[data-theme="dark"] {
     --beige-2: #3D3325;
     --ink: #EDE4D2;
     --ink-soft: #BFB09A;
-    --ink-faint: #94866F;
+    --ink-faint: #9B8D76;
     --terracotta: #D6754F;
-    --terracotta-soft: #E29A78;
     --taupe: #5C4D3D;
     --indigo: #6D77A8;
     --ochre: #D0A04A;
@@ -293,7 +293,7 @@ main { padding-top: 88px; }
     cursor: pointer;
     transition: background 0.2s ease;
 }
-.cta-button:hover { background: var(--terracotta); color: var(--pill-ink); text-decoration: none; }
+.cta-button:hover { background: var(--terracotta-fill); color: var(--pill-ink); text-decoration: none; }
 .cta-btn-arrow { color: var(--terracotta-soft); transition: transform 0.2s ease; }
 .cta-button:hover .cta-btn-arrow { color: var(--pill-ink); transform: translateX(3px); }
 
@@ -328,7 +328,7 @@ main { padding-top: 88px; }
     font-family: var(--serif);
     font-style: italic;
     font-size: 16px;
-    color: var(--ink-soft);
+    color: #6E6152; /* the photo border stays white in both themes */
 }
 
 /* ---------- Section headers ---------- */

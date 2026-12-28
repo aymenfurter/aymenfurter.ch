@@ -102,6 +102,12 @@ section {
 }
 section.visible { opacity: 1; transform: none; }
 
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    section { opacity: 1; transform: none; }
+    * { transition: none !important; }
+}
+
 /* ---------- Section dividers — quiet hairline with center mark ---------- */
 main section:not(.hero) {
     position: relative;

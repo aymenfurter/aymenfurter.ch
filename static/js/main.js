@@ -36,21 +36,35 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) {
             words = wordsAttr.split(',');
         }
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let currentIndex = 0;
-        
+        let rotationTimer;
+        let wordTimer;
+
         const animateText = () => {
             glitchText.style.opacity = '0';
             glitchText.style.transform = 'translateY(-10px)';
-            
-            setTimeout(() => {
+
+            wordTimer = setTimeout(() => {
                 currentIndex = (currentIndex + 1) % words.length;
                 glitchText.textContent = words[currentIndex];
                 glitchText.style.opacity = '1';
                 glitchText.style.transform = 'translateY(0)';
             }, 200);
         };
-        
-        setInterval(animateText, 2500);
+
+        const updateRotation = () => {
+            if (reducedMotion.matches) {
+                clearInterval(rotationTimer);
+                clearTimeout(wordTimer);
+                glitchText.style.opacity = '';
+                glitchText.style.transform = '';
+            } else {
+                rotationTimer = setInterval(animateText, 2500);
+            }
+        };
+        reducedMotion.addEventListener('change', updateRotation);
+        updateRotation();
     }
 
     // PROJECT LIST - Expand/Collapse
